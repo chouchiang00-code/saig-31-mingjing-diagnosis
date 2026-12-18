@@ -1,0 +1,65 @@
+.language{position:relative;display:inline-flex;align-items:center;min-width:0;color:var(--deep);font-size:13px}
+.language svg{position:absolute;left:9px;pointer-events:none}
+.language select{font:inherit;outline-offset:3px;border:1px solid #d4e5dc;background:#f8fcfa;border-radius:10px;color:inherit;font-weight:600;padding:8px 6px 8px 30px;cursor:pointer;min-height:37px}
+.language select:hover{border-color:#6da891}
+#tools{gap:16px}
+.basis-section{border-top:1px solid #d8e8e0;margin-top:16px}
+.basis-section summary{list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--deep);font-size:16px;font-weight:650;cursor:pointer;padding:14px 0 8px}
+.basis-section[open] summary span{transform:rotate(180deg)}
+.price-method{margin-top:22px;border-top:1px solid var(--line);padding-top:17px}
+.price-method>h3{font-size:17px;margin-bottom:9px;color:var(--deep)}
+.ledger{align-self:start;min-width:0}.ledgerrow strong{overflow-wrap:anywhere}
+html[lang=en] body{font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif}
+html[lang=ja] body{font-family:"Yu Gothic UI",Meiryo,"Microsoft YaHei",sans-serif}
+html[lang=zh-TW] body{font-family:"Microsoft JhengHei UI","Microsoft YaHei",sans-serif}
+:is(html[lang=en],html[lang=ja]) .field{grid-template-columns:108px minmax(0,1fr) 16px}
+:is(html[lang=en],html[lang=ja]) .welcome h3{font-size:clamp(20px,2vw,25px);line-height:1.25}
+:is(html[lang=en],html[lang=ja]) .seg{white-space:normal;line-height:1.3;min-height:50px}
+:is(html[lang=en],html[lang=ja]) .planprice{gap:10px;flex-wrap:wrap}
+:is(html[lang=en],html[lang=ja]) .planprice b{font-size:16px}
+:is(html[lang=en],html[lang=ja]) .costs{white-space:normal}
+:is(html[lang=en],html[lang=ja]) .costs td:last-child{white-space:nowrap}
+:is(html[lang=en],html[lang=ja]) .reviewrow{grid-template-columns:110px minmax(0,1fr) 16px}
+:is(html[lang=en],html[lang=ja]) .detailgrid>div{grid-template-columns:126px minmax(0,1fr)}
+:is(html[lang=en],html[lang=ja]) .plan h3{line-height:1.28;font-size:19px}
+:is(html[lang=en],html[lang=ja]) .sample strong{white-space:normal;line-height:1.25;overflow:visible}
+:is(html[lang=en],html[lang=ja]) .sample small{white-space:normal}
+:is(html[lang=en],html[lang=ja]) .currentbody{gap:15px}
+:is(html[lang=en],html[lang=ja]) .downloadbuttons{flex-wrap:wrap}
+:is(html[lang=en],html[lang=ja]) .downloadbuttons .btn{padding-inline:10px}
+@media(max-width:1240px){.brand span{display:none}#tools{gap:10px}.bar{gap:12px}.bar nav i{width:19px}}
+@media(max-width:1050px){.bar nav{gap:7px}.bar nav i{width:13px}.brand strong{font-size:20px}#tools .ico{display:none}.language select{min-height:34px}.mode{display:none!important}}
+@media(max-width:940px){
+.bar{height:auto;min-height:94px;display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0}
+.bar nav{grid-row:2;grid-column:1/-1;justify-content:center;display:flex}.bar nav i{flex:1}
+.bar #tools{grid-row:1;grid-column:2}
+.plan .btn,.rowtools .btn,.rowtools .link,.profilefoot .btn{white-space:normal;line-height:1.3}
+}
+@media(max-width:680px){
+#tools{gap:8px}.brand img{width:27px;height:27px}.brand{gap:5px}.brand strong{font-size:17px}#tools .link{font-size:12px}
+.language svg{width:15px;left:5px}.language select{font-size:12px;padding:6px 2px 6px 21px}
+.bar #tools .btn{padding:6px 8px}.bar .step{font-size:12px}.bar{column-gap:4px}
+:is(html[lang=en],html[lang=ja]) .sample small{display:none}
+:is(html[lang=en],html[lang=ja]) .welcome p{max-width:86%}
+:is(html[lang=en],html[lang=ja]) .tab{font-size:12px}
+:is(html[lang=en],html[lang=ja]) .tab .ico{display:none}
+:is(html[lang=en],html[lang=ja]) .costs td:last-child{white-space:normal}
+:is(html[lang=en],html[lang=ja]) .detailgrid>div{grid-template-columns:87px minmax(0,1fr)}
+:is(html[lang=en],html[lang=ja]) .planprice b{font-size:15px}
+:is(html[lang=en],html[lang=ja]) .modalfoot{flex-wrap:wrap}
+.resulttools .btn,.section-head h2,.section-head button,.seg,.modalfoot button{white-space:normal;line-height:1.4}
+.estimatecard .section-head h2{font-size:14px}
+}
+@media(max-width:445px){html[lang=en] .brand strong,.bar .step .ico{display:none}.bar .step{gap:4px}.bar nav{gap:4px}.sample .ico{max-width:23px}.sample strong{overflow-wrap:normal}}
+@media(max-width:365px){.brand strong{display:none}#tools{gap:6px}.language svg{display:none}.language select{padding-inline:3px}.step span{width:17px;height:17px}.bar .step{font-size:11px}.bar .step span{font-size:10px}}
+
+.costlayout{align-items:start}
+@media (max-width:470px){
+  .welcome>div{width:100%}
+  .welcome h3{max-width:78%;text-wrap:balance}
+  .welcome .figure{top:13px;right:0;height:82px;width:24%;opacity:.85}
+  .welcome p,html[lang=en] .welcome p,html[lang=ja] .welcome p{max-width:100%}
+  .welcome h3{min-height:40px;display:flex;align-items:center}
+  html[lang=en] .welcome h3,html[lang=ja] .welcome h3{font-size:19px}
+}
+@media (max-width:340px){.welcome h3{max-width:100%;min-height:0}}
