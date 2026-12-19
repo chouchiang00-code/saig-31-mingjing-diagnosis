@@ -77,7 +77,7 @@ function profile(){
     <p>${used===10?t('核对后即可生成 3 项建议及报价。'):t('可随时核对，缺失信息会标为待确认。')}</p></div></aside>`;
 }
 function welcome(){
-  return `<div class="welcome"><div><div class="eyebrow">${I('spark',17)} ${t('明径诊断助手')}</div>
+  return `<div class="welcome">${M.contours}<div><div class="eyebrow">${I('spark',17)} ${t('明径诊断助手')}</div>
     <h3>${t('从一件费时的工作开始')}</h3><p>${t('请简单介绍你的业务，说说最想改进哪项工作。知道多少就说多少，我会接着问。')}</p>
     </div>${M.figure}</div>
     <div class="try"><div class="tryhead">${t('试用虚构企业')} <span>${t('选择后可继续修改')}</span></div><div class="samplegrid">${localizedSamples().map((s,i)=>`<button data-a="use:${i}" class="sample" title="${E(s.text)}"><span class="sico c${i}">${I(s.icon,20)}</span>${I('right',15)}<strong>${s.title}</strong><small>${s.tag}</small></button>`).join('')}</div></div>
@@ -207,16 +207,61 @@ async function generate(){
   }catch(e){busy=false;btn.disabled=false;btn.textContent=t('重新生成报告');toast(e.message,true);}
 }
 
+function assessment(r){
+  const p=r.plans[0];
+  const metric=(label,value,state,max,ceiling)=>{
+    const flag=max==null?'pending':ceiling>max?'risk':'fit';
+    return `<div class="metric"><span>${label}</span><strong>${value}</strong><small class="${flag}">${I(flag==='fit'?'check':'info',15)} ${E(state)}</small></div>`;
+  };
+  return `<section class="insight">
+    ${M.contours}
+    <div class="verdict">
+      <div class="eyebrow">${I('target',17)} P${p.no}　${t('优先试点')}<i></i>${E(r.route.path)}</div>
+      <h2>${E(p.name)}</h2><p aria-label="${t('核心判断')}">${E(r.summary)}</p>
+    </div>
+    <div class="indicators">
+      ${metric(t('一次性费用'),cash(p.total),p.costState,r.budget,p.total[1])}
+      ${metric(t('日历工期'),t('{0} 天',range(p.calendar)),p.timeState,r.limit,p.calendar[1])}
+    </div>
+  </section>`;
+}
+// All three intervals share a zero baseline and the same maximum.
+function estimateBand(p,scale){
+  const [lo,hi]=p.total.map(n=>100*n/scale);
+  return `<div class="band" aria-hidden="true"><i style="left:min(${lo}%,100% - 3px);width:${hi-lo}%"></i></div>`;
+}
+function recommendation(r){
+  const p=r.plans[0],risk=(r.budget!=null&&p.total[1]>r.budget)||(r.limit!=null&&p.calendar[1]>r.limit);
+  return `<div class="advice ${risk?'attention':''}"><h3>${I(risk?'info':'flag',18)} ${t('实施建议')}</h3><p>${E(r.action)}</p></div>`;
+}
 function cards(r){
-  return `<div class="planlist">${r.plans.map((p,i)=>`<article class="panel plan">
-    <div class="planhead"><span class="priority p${i}">P${p.no}　${[t('优先试点'),t('后续衔接'),t('按需扩展')][i]}</span>${I(['target','grid','chart'][i],22)}</div>
-    <h3>${E(p.name)}</h3><p class="because">${E(p.reason)}</p>
-    <p class="operation">${E(p.flow)}</p>
-    <div class="outcome"><span>${t('交付结果')}</span><p>${E(p.output)}</p></div>
-    <div class="checkline">${I('usercheck',19)}<div><b>${t('人工复核')}</b><p>${E(p.review)}</p></div></div>
-    <div class="planprice"><span><b>${cash(p.total)}</b><small>${t('一次性费用')}</small></span><span><b>${t("{0} 天",range(p.calendar))}</b><small>${t('日历工期')}</small></span></div>
-    ${button('detail:'+i,t('查看执行步骤与验收')+' '+I('right',16),'','btn full')}</article>`).join('')}</div>
-    <div class="panel tomorrow"><div class="sico">${I('calendar',22)}</div><div><h3>${t('明天先做什么')}</h3><p>${E(r.tomorrow)}</p></div></div>`;
+  const scale=Math.max(...r.plans.map(p=>p.total[1]));
+  return `<div class="proposals">
+    <section class="panel planlist">
+      <div class="section-head"><h2>${I('grid',19)} ${L('方案对比','Compare proposals','提案の比較')}</h2>
+        <span class="legend">${L('横条表示一次性费用区间','Bars show one-time fee ranges','バーは初期費用の範囲を表示')}</span>
+      </div>
+      ${r.plans.map((p,i)=>`<article class="plan">
+        <div class="overview">
+          <div class="planhead"><span class="priority p${i}">P${p.no}</span><div><h3>${E(p.name)}</h3>
+            <p class="because">${[t('优先试点'),t('后续衔接'),t('按需扩展')][i]} · ${E(p.reason)}</p>
+          </div></div>
+          <div class="planprice"><strong>${cash(p.total)}</strong>${estimateBand(p,scale)}</div>
+          <div class="duration">${I('calendar',16)} ${t('{0} 天',range(p.calendar))}</div>
+        </div>
+        <div class="execution">
+          <span>${I('file',15)} ${E(p.output)}</span>
+          ${button('detail:'+i,t('查看执行步骤与验收')+' '+I('right',15),'','link','aria-label="'+E(p.name+' · '+t('查看执行步骤与验收'))+'"')}
+        </div>
+      </article>`).join('')}
+    </section>
+    <aside class="panel decisions">
+      ${recommendation(r)}
+      <div class="tomorrow"><h3>${I('calendar',18)} ${t('明天先做什么')}</h3><p>${E(r.tomorrow)}</p></div>
+      <div class="reviewer"><h3>${I('usercheck',18)} P1 · ${t('人工复核')}</h3><p>${E(r.plans[0].review)}</p></div>
+      ${button('showcost:0',t('查看估价依据')+' '+I('arrow',17),'','btn full')}
+    </aside>
+  </div>`;
 }
 function localPriceTable(p,spec){
   const rows=p.modules.map(m=>[m.name,range(m.pd),yuan(spec.rate),cash(m.amount)]);
@@ -225,7 +270,7 @@ function localPriceTable(p,spec){
   return `<table class="costs"><thead>${row(['工作模块','投入 / 人日','日单价','费用区间'].map(k=>t(k)),'th')}</thead><tbody>${rows.map(c=>row(c,'td')).join('')}</tbody><tfoot>${row([t('一次性合计'),range(p.pd),'',cash(p.total)],'th')}</tfoot></table>`;
 }
 function costView(r,index=0){
-  const p=r.plans[index];
+  const p=r.plans[index],scale=Math.max(...r.plans.map(item=>item.total[1]));
   return `<div class="costlayout"><div class="panel estimatecard"><div class="section-head"><h2>${I('chart',20)} ${t('分项工作量与费用')}</h2>${button('custom',t('调整估价'),'settings','link')}</div>
     <div class="estimatebody"><div class="segmented">${r.plans.map((v,i)=>button('cost:'+i,'P'+v.no+' '+E(v.name),'','seg '+(i===index?'active':''),'aria-pressed="'+(i===index)+'"')).join('')}</div>
     <div class="scroller">${localPriceTable(p,r.spec)}</div>
@@ -234,7 +279,7 @@ function costView(r,index=0){
     <details class="basis-section" open><summary>${t('本项价格依据')}<span>${I('down',16)}</span></summary>${M.priceBasis(S.result,S.result.plans[index],lang,false)}</details></div></div>
     <aside class="panel ledger"><div class="section-head"><h2>${I('doc',19)} ${t('预算核对')}</h2></div><div class="ledbody">
     <span class="label">${t('一次性预算上限')}</span><h3>${r.budget==null?t('待确认'):yuan(r.budget)}</h3>
-    ${r.plans.map(v=>`<div class="ledgerrow"><b>P${v.no}　${E(v.name)}</b><strong>${cash(v.total)}</strong><span>${v.costState} · ${v.timeState}</span></div>`).join('')}
+    ${r.plans.map((v,i)=>`<button data-a="cost:${i}" class="ledgerrow" aria-pressed="${index===i}"><b>P${v.no}　${E(v.name)}</b><strong>${cash(v.total)}</strong>${estimateBand(v,scale)}<span>${E(v.costState)} · ${E(v.timeState)}</span></button>`).join('')}
     <div class="ledsum"><span>${t('三项一次性合计')}</span><b>${cash(r.all)}</b><p>${t('依次约 {0} 天 · 可选维护 {1} / 月',range(r.allDays),yuan(r.monthly))}</p><p>${r.delta}</p></div><div class="price-method">${M.priceMethod(S.result,lang,false)}</div></div></aside></div>`;
 }
 function sampleList(){
@@ -261,12 +306,13 @@ function downloadView(r){
 }
 function result(){
   const r=present(S.result);
-  main.innerHTML=`<div class="reporthead"><div><div class="breadcrumbs">${E(r.model)}　 /　V${r.version}　 /　${r.sample&&r.questions===0?L('样例测算','Sample estimate','見積例'):t('{0} 问',r.questions)+'　 /　'+t('用时')+' <span id="time"></span>'}　${r.sample?' · '+t('虚构样例'):''}</div><h1>${E(r.name)}<em> · </em>${t('AI 转型建议')}</h1></div>
+  main.innerHTML=`<div class="reporthead"><div><div class="breadcrumbs">${E(r.model)}　 /　V${r.version}　 /　${r.sample&&r.questions===0?L('样例测算','Sample estimate','見積例'):(lang==='en'&&r.questions===1?'1 question':t('{0} 问',r.questions))+'　 /　'+t('用时')+' <span id="time"></span>'}　${r.sample?' · '+t('虚构样例'):''}</div><h1>${E(r.name)}<em> · </em>${t('AI 转型建议')}</h1></div>
     <div class="resulttools">${button('go:2',t('调整条件'),'pen')}${button(status.pdf?'pdf':'html',status.pdf?t('下载 PDF'):t('下载网页报告'),'download','btn primary')}</div></div>
-    <div class="insight"><div><span class="eyebrow">${I('target',17)} ${t('核心判断')}　·　${E(r.route.path)}</span><p>${E(r.summary)}</p></div><div><span class="eyebrow">${I('calendar',17)} ${t('实施建议')}</span><p>${E(r.action)}</p></div></div>
+    ${assessment(r)}
     <div class="tabs" role="navigation" aria-label="${t('报告内容')}">${[t('三项方案'),t('工期与估价'),t('下载与样例')].map((v,i)=>button('tab:'+i,v,['grid','chart','folder'][i],'tab '+(S.tab===i?'active':''),S.tab===i?'aria-current="page"':'')).join('')}
     <span class="mode">${I('shield',15)} ${E(r.route.policy)}</span></div>
     <section id="tabbody">${[cards,costView,downloadView][S.tab](r,S.cost)}</section>
+    ${S.tab?recommendation(r):''}
     ${r.warnings.length?`<details class="warnings"><summary>${I('info',16)} ${t('待核事项与假设（{0}）',r.warnings.length)} ${I('down',16)}</summary>${r.warnings.map(w=>`<p>${E(w)}</p>`).join('')}</details>`:''}`;
 }
 function render(){top();[interview,review,result][S.stage-1]();timer();}
@@ -347,10 +393,10 @@ document.addEventListener('click',ev=>{
     case 'edit':edit(v);break;
     case 'go':go(i);break;
     case 'generate':generate();break;
-    case 'tab':S.tab=i;result();timer();break;
-    case 'cost':S.cost=i;$('#tabbody').innerHTML=costView(present(S.result),i);break;
+    case 'tab':S.tab=i;result();timer();$('[data-a="tab:'+i+'"]').focus({preventScroll:true});break;
+    case 'cost':S.cost=i;$('#tabbody').innerHTML=costView(present(S.result),i);$('.seg.active').focus({preventScroll:true});if(btn.classList.contains('ledgerrow'))$('.estimatecard').scrollIntoView({block:'start'});break;
     case 'detail':detail(i);break;
-    case 'showcost':close();S.tab=1;S.cost=i;result();timer();break;
+    case 'showcost':close();S.tab=1;S.cost=i;result();timer();$('.tabs').scrollIntoView({block:'nearest'});$('.seg.active').focus({preventScroll:true});break;
     case 'custom':custom();break;
     case 'resetcost':custom(true);break;
     case 'old':download(S.previous.payload,false,btn);break;

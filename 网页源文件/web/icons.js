@@ -30,13 +30,18 @@ const paths={
   spark:'M10 4c0 5-2 8-7 8 5 0 7 3 7 8 0-5 2-8 7-8-5 0-7-3-7-8zm8-2v6m-3-3h6m-3 11v5m-2.5-2.5h5'
 };
 MJ.ico=(name,size=18)=>`<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.info}"/></svg>`;
+// Contour lines follow the opposing edges of the folded Mingjing mark.
+MJ.contours=`<svg class="contours" aria-hidden="true" focusable="false" viewBox="0 0 800 200" preserveAspectRatio="none" fill="none">
+  <g stroke="currentColor" stroke-width=".8">
+    ${Array.from({length:32},(_,k)=>`<path d="M-25 ${198+k*5} C180 ${56+k*3} 335 ${410-k*3} 552 ${214-k*2} S706 ${102-k*8} 850 ${67-k*9}"/>`).join('')}
+  </g></svg>`;
 // Original SVG illustration, local geometric shapes only.
 MJ.figure=`<svg class="figure" viewBox="0 0 270 180" role="img" aria-label="AI 辅助绘制的方案分析示意图">
 <defs><linearGradient id="jade" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#ddf5df"/><stop offset="1" stop-color="#86c6ac"/></linearGradient>
 <linearGradient id="paper" x1=".15" y1="0" x2=".7" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8fbef"/></linearGradient>
 <pattern id="grid" width="46" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 23 0 46 12 23 24Z" stroke="#a9cbbb" stroke-width=".65" fill="none"/></pattern>
 </defs>
-<path d="m0 93 119-66 149 72-119 77Z" fill="url(#grid)" opacity=".55"/>
+<path d="m0 93 119-66 149 72-119 77Z" fill="url(#grid)" opacity=".38"/>
 <g stroke-width="1.3" stroke-linejoin="round">
 <path d="M51 111 138 68 221 111 133 157Z" fill="#9ac5ae" opacity=".25"/>
 <path d="m47 100 90-44 85 43v9l-90 44-85-43Z" fill="#0c7460" stroke="#075e4d"/>
@@ -53,7 +58,7 @@ MJ.figure=`<svg class="figure" viewBox="0 0 270 180" role="img" aria-label="AI �
 <path d="M83 59v28l29 14V73Z" fill="#368c72" stroke="#267a64"/>
 <path d="m83 59 15-8 29 14-15 8Z" fill="#dff7e6" stroke="#267a64"/>
 <path d="M127 65v28l-15 8V73Z" fill="#bddfc9" stroke="#267a64"/>
-<path d="m81 47 32-17 27 2 33-18m-13-1 13 1-4 12" stroke="#bd8039" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+<path d="m81 47 32-17 27 2 33-18m-13-1 13 1-4 12" stroke="#ffd698" fill="none" stroke-width="2.4" stroke-linecap="round"/>
 <path d="M48 41v15m-7-8h14m149-13v14m-7-7h14m22 61v9m-4-5h8" fill="none" stroke="#4d9980" stroke-linecap="round"/>
 <circle cx="57" cy="126" r="4" fill="#e6b973" stroke="#bd8039"/><circle cx="215" cy="69" r="3" fill="#3b876c"/>
 </g></svg>`;

@@ -4,5 +4,5 @@
   "private": true,
   "description": "SAIG #31 企业 AI 转型快速诊断",
   "engines": { "node": ">=22.13" },
-  "scripts": { "start": "node server.js", "test": "node --test test/core.test.cjs" }
+  "scripts": { "start": "node server.js", "build": "node build-offline.cjs", "test": "node --test test/core.test.cjs" }
 }

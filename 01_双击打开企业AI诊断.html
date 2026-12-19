@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer"  content="no-referrer">
+  <meta name="referrer" content="no-referrer">
   <title>明径 · 企业 AI 转型诊断</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMwOTZiNTgiLz48cGF0aCBkPSJtOCAyNSAxMi03IDEyIDctMTIgN3oiIGZpbGw9IiM4OWQ3YjgiLz48cGF0aCBkPSJtOCAyMCAxMi03IDEyIDctMTIgN3oiIGZpbGw9IiMwOTZiNTgiLz48cGF0aCBkPSJtOCAxNiAxMi03IDEyIDctMTIgN3oiIGZpbGw9IiNmNGZmZjgiLz48cGF0aCBkPSJtMjAgOS0xLjQgNy42TDggMTYiIGZpbGw9IiNiNGVjZDYiLz48L3N2Zz4=" type="image/svg+xml">
   <style>
 *{box-sizing:border-box}
-:root{--ink:#162e2d;--text:#344f4c;--muted:#677e7b;--light:#899b97;--line:#dee6e2;--green:#086b56;--deep:#075849;--mint:#e9f5ee;--bg:#f4f7f5;--shadow:0 3px 10px rgba(18,54,44,.028),0 1px 2px rgba(18,54,44,.02);--radius:18px}
+:root{--ink:#142f2c;--text:#36514a;--muted:#5b726b;--light:#899b97;--line:#dee6e2;--green:#086b56;--deep:#075849;--mint:#e9f5ee;--bg:#f4f6f3;--shadow:0 3px 10px rgba(18,54,44,.028),0 1px 2px rgba(18,54,44,.02);--radius:13px}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0;transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s}
@@ -20,7 +20,7 @@ input:not([type=checkbox]),textarea{width:100%;min-width:0;background:white;bord
 input::placeholder,textarea::placeholder{color:#8a9a98;opacity:1}
 button svg,.ico{flex:none;vertical-align:middle}
 h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.5px;line-height:1.4;font-weight:700}h2{font-size:17px;line-height:1.45}h3{font-size:16px}
-h2,.btn,.iconbtn,.link,.chip,.qcount,.step,.eyebrow,.timing,.foot span,.editorhint span,.planhead,.tab,.mode,.opt,.modelnote{display:inline-flex;align-items:center;gap:7px}
+h2,.btn,.iconbtn,.link,.chip,.qcount,.step,.eyebrow,.timing,.foot span,.editorhint span,.tab,.mode,.opt,.modelnote{display:inline-flex;align-items:center;gap:7px}
 h2 .ico{color:var(--green)}
 em{font-style:normal}.muted{color:var(--muted)!important}
 .green{color:var(--green)!important}
@@ -62,13 +62,13 @@ em{font-style:normal}.muted{color:var(--muted)!important}
 .qcount{font-size:13px;color:var(--muted);gap:4px}
 .qcount b{color:var(--green);font-size:15px}
 .dot{width:7px;height:7px;display:inline-block;background:#21936e;border-radius:50%;margin-right:5px}
-.talk,.profile,.plan{display:flex;flex-direction:column}
+.talk,.profile{display:flex;flex-direction:column}
 .talk{position:relative;min-height:590px}
-.welcome{margin:24px 26px 0;padding:23px 25px;min-height:160px;display:flex;align-items:center;position:relative;background:linear-gradient(115deg,#edf7f1,#e3f3e8);border:1px solid #d9ecdf;border-radius:14px;overflow:hidden}
+.welcome{margin:24px 26px 0;padding:23px 25px;min-height:160px;display:flex;align-items:center;position:relative;border:none}
 .welcome>div{width:66%;z-index:1}
 .eyebrow{color:var(--green);font-size:13px;font-weight:600;gap:5px}
 .welcome h3{font-size:23px;letter-spacing:-.3px;line-height:1.45;margin:7px 0}
-.welcome p{color:#45635c;line-height:1.85;max-width:415px;font-size:14px}
+.welcome p{max-width:415px;font-size:14px}
 .figure{position:absolute;width:36%;max-width:253px;right:1.5%;bottom:1%;height:98%}
 .try{margin:21px 26px}
 .tryhead{color:var(--text);font-weight:600;font-size:14px;margin-bottom:11px}
@@ -87,7 +87,7 @@ em{font-style:normal}.muted{color:var(--muted)!important}
 .compose{padding:15px 16px 12px;border-radius:14px;border:1px solid #c8d7d0;background:#fff;box-shadow:0 2px 6px #0b493502}
 .compose:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #daede5}
 .compose textarea,.compose textarea:focus-visible{border:0;resize:none;outline:0;padding:0;display:block;min-height:72px;font-size:15px;line-height:1.7}
-.composebar,.editorhint,.meterline,.planprice,.planhead,.modalhead,.rate,.ledgerrow{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.composebar,.editorhint,.meterline,.modalhead,.rate,.ledgerrow{display:flex;justify-content:space-between;align-items:center;gap:14px}
 .composebar{margin-top:9px}
 .shortcut{margin-right:auto;color:#7a8f89;font-size:12px}
 .btn.send{padding:7px 14px;min-height:36px;border-radius:9px;font-size:14px;gap:6px}
@@ -123,7 +123,7 @@ em{font-style:normal}.muted{color:var(--muted)!important}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
 .chip{border:1px solid #c7dfd3;border-radius:8px;padding:6px 12px;color:var(--green);font-size:13px;white-space:normal;text-align:left}
 .continue{margin-top:10px}
-.badge,.priority{display:inline-block;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600;line-height:1.4;color:var(--green);background:var(--mint);white-space:nowrap}
+.badge{display:inline-block;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600;line-height:1.4;color:var(--green);background:var(--mint);white-space:nowrap}
 .review{align-items:start}
 .reviewlist{padding:4px 22px 10px}
 .reviewrow{grid-template-columns:130px minmax(0,1fr) 18px;padding:14px 8px;min-height:50px;gap:12px}
@@ -146,37 +146,62 @@ em{font-style:normal}.muted{color:var(--muted)!important}
 .breadcrumbs{font-size:13px;color:var(--muted);margin-bottom:5px}
 .reporthead em{color:#80a99c}
 .resulttools,.rowtools,.downloadbuttons{gap:12px}
-.insight{display:grid;grid-template-columns:1fr 1fr;padding:19px 24px;background:#e7f3ec;border:1px solid #d2e7da;border-radius:15px;gap:25px}
-.insight>div+div{padding-left:25px;border-left:1px solid #c8ddd2}
-.insight p{margin-top:5px;color:#294b41;font-size:14px;line-height:1.75}
-.tabs{display:flex;align-items:center;gap:30px;margin:19px 0;border-bottom:1px solid #d9e3dd}
+/* The recommendation and both constraint checks stay visible on all report tabs. */
+.insight,.welcome{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(111deg,#092f2c 0%,#0a4940 61%,#096354 100%);
+  border-radius:var(--radius);color:white;
+}
+.contours{position:absolute;z-index:-1;top:0;right:0;width:67%;height:100%;color:#a3eed0;opacity:.2;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 21%)}
+.insight{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:34px;padding:25px 30px}
+.insight .eyebrow,.welcome .eyebrow{color:#acedd7;font-weight:500}
+.insight .eyebrow{gap:9px;flex-wrap:wrap}
+.insight .eyebrow i{height:12px;width:1px;background:#93bdb6;margin:0 4px}
+.verdict h2{display:block;font-size:clamp(23px,2.15vw,31px);margin:6px 0;line-height:1.32;letter-spacing:.01em}
+.verdict p,.welcome p{color:#e0eeea;line-height:1.75}
+.indicators{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.metric{display:grid;align-content:start;gap:6px;padding-left:clamp(16px,2vw,32px);border-left:1px solid #e6fffc40}
+.metric:first-child{padding-right:12px}
+.metric>span{font-size:13px;color:#d4e7e1}
+.metric strong{font:600 clamp(21px,2.1vw,31px)/1.3 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:-.015em}
+.metric small{display:flex;gap:5px;align-items:center;color:#adf4d4;font-size:13px}
+.metric .risk{color:#ffda99}.metric .pending{color:#d8e5e3}
+.tabs{display:flex;align-items:center;gap:30px;margin:15px 0 18px;border-bottom:1px solid #d9e3dd}
 .tab{padding:10px 0 13px;color:var(--muted);font-size:15px;font-weight:600;border-bottom:3px solid transparent}
 .tab.active{color:var(--green);border-bottom-color:var(--green)}
 .tab:hover{color:var(--green)}
 .mode{font-size:13px;color:var(--muted);margin-left:auto}
-.planlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.plan{padding:22px 23px 21px}
-.plan:first-child{border-color:#9dcaba;box-shadow:0 1px 3px #155f3c08}
-.planhead{color:var(--green)}
-.priority.p0{color:#fff;background:var(--green)}
-.priority.p1,.priority.p2{background:#eff3f1;color:#55736c}
-.plan h3{margin:12px 0 2px;font-size:21px}
-.because{font-size:13px;color:var(--muted);min-height:23px}
-.operation{color:#23473e;font-size:14px;line-height:1.75;min-height:52px;margin:17px 0 11px}
-.outcome,.checkline{padding:11px 0}
-.outcome span,.checkline b{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
-.outcome{border-top:1px solid #e6ece8;margin-top:auto}
-.checkline{display:flex;gap:10px;padding:12px 13px;border-radius:10px;background:#eef6f1;color:#1b5546}
-.checkline svg{margin-top:1px}.checkline b{color:var(--green);font-weight:600}
-.checkline p,.outcome p{font-size:14px}
-.planprice{margin:18px 0 15px}
-.planprice span:last-child{text-align:right}
-.planprice b,.planprice small{display:block}.planprice b{font-size:18px;font-weight:600}
-.planprice small{font-size:12px;color:var(--muted)}
-.plan .btn{font-size:13px;min-height:38px}
-.tomorrow{display:flex;align-items:center;gap:16px;margin:18px 0 0;padding:18px 23px}
-.tomorrow h3{font-size:15px;margin-bottom:3px}
-.tomorrow p{color:var(--text)}
+.proposals{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,31.7%);gap:20px;align-items:start}
+.planlist{overflow:hidden}
+.legend{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.legend:before{content:"";background:#3a9985;border-radius:2px;width:18px;height:5px;flex:none}
+.plan{padding:21px 24px 19px}
+.plan:first-of-type{background:#f2faf5;box-shadow:inset 3px 0 #09826c}
+.plan+.plan{border-top:1px solid var(--line)}
+.overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(157px,28%) minmax(98px,15.5%);gap:20px;align-items:center}
+.planhead{display:flex;align-items:start;gap:13px}
+.priority{flex:none;display:grid;place-items:center;border:1px solid #cedfd8;border-radius:7px;background:#f4f8f6;color:#3d625a;padding:0;min-width:34px;min-height:34px;font:600 15px/1 "Segoe UI",sans-serif}
+.priority.p0{background:var(--green);color:white;border-color:var(--green)}
+.plan h3{font-size:18px;line-height:1.35;font-weight:600}
+.because{font-size:13px;color:var(--muted);margin-top:4px}
+.planprice strong{display:block;font:600 18px/1.4 "Segoe UI",Arial,sans-serif}
+.band{position:relative;height:6px;background:#e4ebe8;border-radius:5px;margin-top:9px;overflow:hidden}
+.band i{position:absolute;min-width:3px;max-width:100%;height:100%;background:#4f998b;border-radius:5px}
+.plan:first-of-type .band i,.ledgerrow[aria-pressed="true"] .band i{background:#008067}
+.duration{display:flex;gap:7px;align-items:center;color:var(--text);justify-content:flex-end;font-weight:600}
+.duration .ico,.execution span .ico{color:#64877f}
+.execution{margin:12px 0 0 47px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.execution .link{font-size:13px;font-weight:600;gap:3px}
+.execution>span{display:flex;gap:6px;align-items:center;color:#41605b;font-size:13px}
+.decisions{padding:22px 23px}
+.decisions>div+div{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.decisions h3,.advice h3{display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.55}
+.decisions h3 .ico,.advice h3 .ico{color:var(--green)}
+.decisions p,.advice p{font-size:14px;line-height:1.82;color:var(--text);margin-top:6px}
+.advice.attention h3,.advice.attention h3 .ico{color:#99530d}
+.decisions .btn{margin-top:17px;color:var(--green);font-weight:600;background:#ecf7f2;border-color:#d2e7dd}
+#tabbody+.advice{margin-top:16px;padding:17px 22px;background:white;border-left:3px solid var(--green)}
+#tabbody+.advice.attention{border-color:#b96813}
 .warnings{margin-top:17px}.warnings summary{display:flex;align-items:center;gap:7px;cursor:pointer}
 .warnings summary .ico:last-child{margin-left:auto}
 .warnings[open] summary{margin-bottom:8px}
@@ -248,7 +273,7 @@ dialog.large{width:min(680px,100% - 32px)}
   .wrap{width:min(1280px,100% - 130px)}.heading{margin-top:40px;margin-bottom:29px}
   .welcome{min-height:185px}.talk{min-height:632px}
   .sample{padding:19px}.try{margin:27px 26px}.fields{grid-template-rows:repeat(10,minmax(39px,1fr))}
-  .field b{font-size:14px}.plan{padding:25px 27px}
+  .field b{font-size:14px}
 }
 @media(max-height:820px) and (min-width:961px){
   .bar{height:62px}.heading,.reporthead{margin:18px 0}.heading h1,.reporthead h1{font-size:26px}
@@ -259,14 +284,13 @@ dialog.large{width:min(680px,100% - 32px)}
   .meterline{margin:12px 22px 5px}.meter{margin:0 22px 8px}.fields{grid-template-rows:repeat(10,minmax(31px,1fr))}
   .profilefoot{padding:13px 22px;margin-top:6px}.profilefoot p{margin-top:6px}.foot{padding:12px 0}
   .reviewrow{padding:12px 8px;min-height:45px}.compose textarea,.compose textarea:focus-visible{min-height:62px;height:63px}
-  .plan{padding:16px 20px}.plan h3{margin-top:8px}.operation{margin:10px 0 6px}.outcome,.checkline{padding-top:8px;padding-bottom:8px}
-  .planprice{margin:12px 0}.insight{padding:13px 20px}.tabs{margin:13px 0}.estimatebody,.ledbody{padding:15px 20px}
+  .estimatebody,.ledbody{padding:15px 20px}
 }
 @media(max-width:1130px){
   .wrap{width:calc(100% - 48px)}.brand span{display:none}.bar nav{gap:10px}
   .sample{grid-template-columns:auto 1fr;gap:2px 9px;padding:12px 9px}.sample>.ico{display:none}
   .sample .sico{width:32px;height:32px}
-  .samplegrid{gap:8px}.planlist{gap:13px}.plan{padding:18px}.planprice b{font-size:16px}
+  .samplegrid{gap:8px}
   .work,.costlayout,.downloadgrid{gap:16px}.currentbody{gap:14px;padding:17px}.cover{width:110px}
   .rowtools{gap:8px}.sampleList{padding-inline:16px}.samplerow{gap:8px}
 }
@@ -278,9 +302,7 @@ dialog.large{width:min(680px,100% - 32px)}
   .editorarea{padding:8px 16px 16px}.section-head{padding:14px 17px}
   .field{grid-template-columns:78px 1fr 12px}.fields{padding:0 11px}.profilefoot{padding:14px 16px}.meterline,.meter{margin-inline:17px}
   .reviewrow{grid-template-columns:80px minmax(0,1fr) 16px;gap:7px}.reviewlist{padding-inline:12px}.reviewrow b{font-size:14px}
-  .boundarybody{padding:17px}.planlist{grid-template-columns:1fr}.plan{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
-  .planhead,.plan h3,.because,.operation{grid-column:1/-1}.plan h3,.operation,.planprice{margin:0;min-height:0}
-  .planprice{display:flex}.plan .btn{align-self:center}.checkline,.outcome{margin:0}.outcome{padding-top:0;border-top:none}
+  .boundarybody{padding:17px}
   .costlayout,.downloadgrid{grid-template-columns:1fr}.currentbody{gap:24px}.cover{width:160px}.sampleList{padding-inline:23px}.samplerow{gap:14px}
   .mode{display:none}.message{min-height:0}
 }
@@ -304,10 +326,7 @@ dialog.large{width:min(680px,100% - 32px)}
   .profilefoot .btn{min-height:44px}.foot{flex-direction:column;gap:8px;padding:18px 5px 24px}
   .reviewrow{min-height:49px;padding:11px 4px}.reviewrow span{font-size:12px}.review .section-head h2{flex-wrap:wrap}
   .reporthead{align-items:flex-start;flex-direction:column;gap:13px}.reporthead h1{font-size:23px}.resulttools{width:100%}.resulttools .btn{flex:1;padding-inline:8px}
-  .insight{grid-template-columns:1fr;gap:11px;padding:15px}.insight>div+div{padding-left:0;border-left:0;border-top:1px solid #c8ddd2;padding-top:10px}
-  .insight p{font-size:13px}.tabs{justify-content:space-between;gap:10px;margin:13px 0}.tab{font-size:14px;gap:4px}.tab .ico{width:16px}
-  .plan{display:flex;gap:8px;padding:18px}.plan h3{font-size:19px}.operation{margin-top:3px}.outcome{border-top:1px solid #e5ebe8;padding:10px 0 3px}
-  .planprice{margin-top:5px}.plan .btn{min-height:42px;margin-top:4px}.tomorrow{padding:16px;align-items:flex-start;gap:11px}
+  .tabs{justify-content:space-between;gap:10px}.tab{font-size:14px;gap:4px}.tab .ico{width:16px}
   .estimatebody,.ledbody{padding:15px}.seg{font-size:12px;padding:7px 4px}.costs{font-size:12px;white-space:normal}
   .costs th,.costs td{padding:9px 4px}.costs th:first-child,.costs td:first-child{max-width:110px}.costs td:last-child,.costs th:last-child{white-space:nowrap}
   .costs thead th{font-size:11px}.formula{font-size:14px}.cover{display:none}.currentbody{padding:18px}
@@ -327,6 +346,131 @@ dialog.large{width:min(680px,100% - 32px)}
 @media(max-width:340px){
   .brand strong{font-size:17px}.brand{gap:6px}.brand img{width:27px;height:27px}#tools{gap:7px}#tools .link{font-size:12px}
   .step{font-size:11px}.tab .ico{display:none}.sample strong{font-size:12px}.figure{display:none}.welcome p{max-width:100%}
+}
+/* The interview, review, and estimate use the same typography and controls. */
+.welcome .contours{opacity:.17;width:84%}
+.welcome h3{font-weight:600;letter-spacing:.01em}
+.figure{filter:drop-shadow(0 7px 12px #00141444)}
+.timing{background:transparent;border:none;padding-right:0}
+.sample{border-radius:9px}
+.sample:hover,.sample:focus-visible{border-color:#78ab9c;box-shadow:0 3px 12px #093b3012}
+.compose{border-radius:10px;border-color:#adcbc0;box-shadow:0 3px 12px #073d3008}
+.compose textarea::placeholder{color:#667e76}
+.sample .sico,.language select{border-radius:8px}
+.field:not(:last-child){border-bottom:1px solid #eff2f0;border-radius:0}
+.field .ico{opacity:.65}
+.field .empty,.reviewrow .empty{color:#778b85}
+.reviewrow{border-radius:2px}
+.reviewrow b{font-weight:600}
+.review .boundaries{overflow:hidden}
+.boundaries .section-head,.ledger .section-head{border-radius:var(--radius) var(--radius) 0 0;background:#103f38;color:white;border:none}
+.boundaries h2 .ico,.ledger h2 .ico{color:#b6ead9}
+.twocol{background:#eef6f1;border-radius:8px}
+.twocol b,.ledbody h3,.ledsum b{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-weight:600}
+.ledgerrow{width:100%;text-align:start;gap:6px 12px;padding:15px 0;grid-template-columns:minmax(0,1fr) auto}
+.ledgerrow strong{font:600 14px/1.45 "Segoe UI",Arial,sans-serif}
+.ledgerrow :is(.band,span){grid-column:1/-1}
+.ledgerrow .band{margin:1px 0}
+.ledgerrow[aria-pressed="true"],.ledgerrow:hover{color:var(--green)}
+.ledgerrow[aria-pressed="true"] b{font-weight:700}
+.ledgerrow:hover b{text-decoration:underline;text-underline-offset:4px}
+.ledsum{background:#edf6f0}
+.costs th,.costs td{padding-block:13px}
+.formula{background:#f3f7f5;border-left:3px solid #80b9a7;padding:10px 14px;font-size:15px}
+.cover{background:linear-gradient(130deg,#0e3f38,#23775e)}
+.fakepage{box-shadow:0 8px 22px #062a2588}
+dialog{border-radius:14px}
+.bar #tools .btn,.btn{border-radius:8px}
+.btn.primary{box-shadow:0 2px 4px #1d443418}
+.btn.primary:disabled{box-shadow:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline-color:#087361}
+#notice{font-weight:500;padding:10px 16px;border-radius:8px;bottom:15px}
+@media(min-width:961px) and (max-height:820px){
+  .insight{padding:17px 24px}
+  .verdict h2{font-size:25px;margin:4px 0}
+  .verdict p{font-size:13px}
+  .tabs{margin:10px 0 13px}
+  .tab{padding:7px 0 10px}
+  .plan{padding:12px 21px}
+  .plan h3{font-size:17px}
+  .decisions{padding:15px 20px}
+  .decisions>div+div{margin-top:12px;padding-top:12px}
+  .decisions p{font-size:13px;line-height:1.68}
+  .execution{margin-top:7px}
+}
+@media(max-width:1130px){
+  .proposals{gap:14px;grid-template-columns:minmax(0,1fr) minmax(280px,32%)}
+  .plan,.decisions{padding:18px}
+  .plan h3{font-size:16px}
+  .overview{gap:14px;grid-template-columns:minmax(0,1fr) minmax(144px,27%) 92px}
+  .planhead{gap:9px}.planprice strong{font-size:16px}
+  .execution{margin-left:43px}
+  .insight{gap:16px;padding:21px 24px}
+}
+@media(max-width:960px){
+  .proposals{grid-template-columns:minmax(0,1fr)}
+  .decisions{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:14px 22px}
+  .decisions>div+div{padding:0;margin:0;border:0}
+  .decisions .btn{margin:0;align-self:center}
+  .insight{grid-template-columns:1fr 1fr}
+  .metric strong{font-size:19px}
+  .insight .eyebrow{gap:5px}
+  .verdict p,.metric small{font-size:13px}
+}
+@media(max-width:760px){
+  .heading h1{text-wrap:balance}
+  .insight{grid-template-columns:1fr;padding:18px;gap:15px}
+  .indicators{border-top:1px solid #ffffff38;padding-top:12px;gap:12px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  .metric{gap:4px}.metric:first-child{border-left:none;padding:0}
+  .metric strong{font-size:clamp(17px,4.95vw,21px)}
+  .metric small,.metric>span{font-size:12px}
+  .metric:last-child{padding-left:14px}
+  .contours{width:100%;opacity:.14}
+  .tabs{margin:9px 0 13px}.tab{padding-bottom:10px}
+  .planlist .section-head{gap:7px;flex-wrap:wrap}
+  .legend{font-size:11px}
+  .overview{grid-template-columns:minmax(0,1fr) minmax(84px,33%);gap:10px}
+  .planhead{grid-column:1/-1;align-items:center}
+  .planhead h3{font-size:17px}
+  .because{font-size:12px;margin-top:2px}
+  .plan{padding:16px}
+  .band{margin-top:5px}
+  .execution{flex-wrap:wrap;margin-left:0;gap:8px}
+  .execution .link{min-height:30px;white-space:normal;justify-content:flex-start;text-align:left}
+  .decisions{display:block}
+  .proposals:has(.attention) .decisions{grid-row:1}
+  .decisions>div+div{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+  .decisions .btn{margin-top:14px}
+  .profile .fields{grid-template-rows:repeat(10,minmax(42px,1fr))}
+  .samplegrid{align-items:stretch}
+  .sample{justify-content:center;text-align:center}
+  .profile .field .ico{opacity:.8}
+  .costs th,.costs td{padding-block:10px}
+  .costs td:last-child,.costs th:last-child{white-space:normal}
+  .timing{padding-top:3px}
+  .review .section-head .link{flex:none}
+  .ledgerrow strong{font-size:13px}
+  .section-head h2{min-width:0}
+  .heading .timing{font-size:12px}
+}
+@media(max-width:440px){
+  .reporthead h1{font-size:21px}
+  .reporthead .breadcrumbs{font-size:12px}
+  .insight{padding:16px}
+  .indicators{gap:8px}
+  .metric:last-child{padding-left:10px}
+  .metric .ico{width:13px}
+  .metric small{gap:3px}
+  .verdict h2{font-size:21px}
+  .verdict p{line-height:1.62}
+  .tabs .tab{min-height:43px}
+  .modalfoot .btn{white-space:normal}
+  .modalfoot{flex-wrap:wrap}
+}
+@media(max-width:365px){
+  .metric strong{font-size:16px}
+  .planlist .section-head{align-items:flex-start;flex-direction:column}
+  .step{white-space:normal}
 }
 
 </style>
@@ -423,8 +567,6 @@ html[lang=zh-TW] body{font-family:"Microsoft JhengHei UI","Microsoft YaHei",sans
 :is(html[lang=en],html[lang=ja]) .field{grid-template-columns:108px minmax(0,1fr) 16px}
 :is(html[lang=en],html[lang=ja]) .welcome h3{font-size:clamp(20px,2vw,25px);line-height:1.25}
 :is(html[lang=en],html[lang=ja]) .seg{white-space:normal;line-height:1.3;min-height:50px}
-:is(html[lang=en],html[lang=ja]) .planprice{gap:10px;flex-wrap:wrap}
-:is(html[lang=en],html[lang=ja]) .planprice b{font-size:16px}
 :is(html[lang=en],html[lang=ja]) .costs{white-space:normal}
 :is(html[lang=en],html[lang=ja]) .costs td:last-child{white-space:nowrap}
 :is(html[lang=en],html[lang=ja]) .reviewrow{grid-template-columns:110px minmax(0,1fr) 16px}
@@ -441,7 +583,7 @@ html[lang=zh-TW] body{font-family:"Microsoft JhengHei UI","Microsoft YaHei",sans
 .bar{height:auto;min-height:94px;display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0}
 .bar nav{grid-row:2;grid-column:1/-1;justify-content:center;display:flex}.bar nav i{flex:1}
 .bar #tools{grid-row:1;grid-column:2}
-.plan .btn,.rowtools .btn,.rowtools .link,.profilefoot .btn{white-space:normal;line-height:1.3}
+.rowtools .btn,.rowtools .link,.profilefoot .btn{white-space:normal;line-height:1.3}
 }
 @media(max-width:680px){
 #tools{gap:8px}.brand img{width:27px;height:27px}.brand{gap:5px}.brand strong{font-size:17px}#tools .link{font-size:12px}
@@ -453,12 +595,11 @@ html[lang=zh-TW] body{font-family:"Microsoft JhengHei UI","Microsoft YaHei",sans
 :is(html[lang=en],html[lang=ja]) .tab .ico{display:none}
 :is(html[lang=en],html[lang=ja]) .costs td:last-child{white-space:normal}
 :is(html[lang=en],html[lang=ja]) .detailgrid>div{grid-template-columns:87px minmax(0,1fr)}
-:is(html[lang=en],html[lang=ja]) .planprice b{font-size:15px}
 :is(html[lang=en],html[lang=ja]) .modalfoot{flex-wrap:wrap}
 .resulttools .btn,.section-head h2,.section-head button,.seg,.modalfoot button{white-space:normal;line-height:1.4}
 .estimatecard .section-head h2{font-size:14px}
 }
-@media(max-width:445px){html[lang=en] .brand strong,.bar .step .ico{display:none}.bar .step{gap:4px}.bar nav{gap:4px}.sample .ico{max-width:23px}.sample strong{overflow-wrap:normal}}
+@media(max-width:445px){html[lang=en] .brand strong{display:none}.bar .step{gap:4px}.bar nav{gap:4px}.sample .ico{max-width:23px}.sample strong{overflow-wrap:normal}}
 @media(max-width:365px){.brand strong{display:none}#tools{gap:6px}.language svg{display:none}.language select{padding-inline:3px}.step span{width:17px;height:17px}.bar .step{font-size:11px}.bar .step span{font-size:10px}}
 
 .costlayout{align-items:start}
@@ -3185,13 +3326,18 @@ const paths={
   spark:'M10 4c0 5-2 8-7 8 5 0 7 3 7 8 0-5 2-8 7-8-5 0-7-3-7-8zm8-2v6m-3-3h6m-3 11v5m-2.5-2.5h5'
 };
 MJ.ico=(name,size=18)=>`<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]||paths.info}"/></svg>`;
+// Contour lines follow the opposing edges of the folded Mingjing mark.
+MJ.contours=`<svg class="contours" aria-hidden="true" focusable="false" viewBox="0 0 800 200" preserveAspectRatio="none" fill="none">
+  <g stroke="currentColor" stroke-width=".8">
+    ${Array.from({length:32},(_,k)=>`<path d="M-25 ${198+k*5} C180 ${56+k*3} 335 ${410-k*3} 552 ${214-k*2} S706 ${102-k*8} 850 ${67-k*9}"/>`).join('')}
+  </g></svg>`;
 // Original SVG illustration, local geometric shapes only.
 MJ.figure=`<svg class="figure" viewBox="0 0 270 180" role="img" aria-label="AI 辅助绘制的方案分析示意图">
 <defs><linearGradient id="jade" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#ddf5df"/><stop offset="1" stop-color="#86c6ac"/></linearGradient>
 <linearGradient id="paper" x1=".15" y1="0" x2=".7" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8fbef"/></linearGradient>
 <pattern id="grid" width="46" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 23 0 46 12 23 24Z" stroke="#a9cbbb" stroke-width=".65" fill="none"/></pattern>
 </defs>
-<path d="m0 93 119-66 149 72-119 77Z" fill="url(#grid)" opacity=".55"/>
+<path d="m0 93 119-66 149 72-119 77Z" fill="url(#grid)" opacity=".38"/>
 <g stroke-width="1.3" stroke-linejoin="round">
 <path d="M51 111 138 68 221 111 133 157Z" fill="#9ac5ae" opacity=".25"/>
 <path d="m47 100 90-44 85 43v9l-90 44-85-43Z" fill="#0c7460" stroke="#075e4d"/>
@@ -3208,7 +3354,7 @@ MJ.figure=`<svg class="figure" viewBox="0 0 270 180" role="img" aria-label="AI �
 <path d="M83 59v28l29 14V73Z" fill="#368c72" stroke="#267a64"/>
 <path d="m83 59 15-8 29 14-15 8Z" fill="#dff7e6" stroke="#267a64"/>
 <path d="M127 65v28l-15 8V73Z" fill="#bddfc9" stroke="#267a64"/>
-<path d="m81 47 32-17 27 2 33-18m-13-1 13 1-4 12" stroke="#bd8039" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+<path d="m81 47 32-17 27 2 33-18m-13-1 13 1-4 12" stroke="#ffd698" fill="none" stroke-width="2.4" stroke-linecap="round"/>
 <path d="M48 41v15m-7-8h14m149-13v14m-7-7h14m22 61v9m-4-5h8" fill="none" stroke="#4d9980" stroke-linecap="round"/>
 <circle cx="57" cy="126" r="4" fill="#e6b973" stroke="#bd8039"/><circle cx="215" cy="69" r="3" fill="#3b876c"/>
 </g></svg>`;
@@ -3295,7 +3441,7 @@ function profile(){
     <p>${used===10?t('核对后即可生成 3 项建议及报价。'):t('可随时核对，缺失信息会标为待确认。')}</p></div></aside>`;
 }
 function welcome(){
-  return `<div class="welcome"><div><div class="eyebrow">${I('spark',17)} ${t('明径诊断助手')}</div>
+  return `<div class="welcome">${M.contours}<div><div class="eyebrow">${I('spark',17)} ${t('明径诊断助手')}</div>
     <h3>${t('从一件费时的工作开始')}</h3><p>${t('请简单介绍你的业务，说说最想改进哪项工作。知道多少就说多少，我会接着问。')}</p>
     </div>${M.figure}</div>
     <div class="try"><div class="tryhead">${t('试用虚构企业')} <span>${t('选择后可继续修改')}</span></div><div class="samplegrid">${localizedSamples().map((s,i)=>`<button data-a="use:${i}" class="sample" title="${E(s.text)}"><span class="sico c${i}">${I(s.icon,20)}</span>${I('right',15)}<strong>${s.title}</strong><small>${s.tag}</small></button>`).join('')}</div></div>
@@ -3425,16 +3571,61 @@ async function generate(){
   }catch(e){busy=false;btn.disabled=false;btn.textContent=t('重新生成报告');toast(e.message,true);}
 }
 
+function assessment(r){
+  const p=r.plans[0];
+  const metric=(label,value,state,max,ceiling)=>{
+    const flag=max==null?'pending':ceiling>max?'risk':'fit';
+    return `<div class="metric"><span>${label}</span><strong>${value}</strong><small class="${flag}">${I(flag==='fit'?'check':'info',15)} ${E(state)}</small></div>`;
+  };
+  return `<section class="insight">
+    ${M.contours}
+    <div class="verdict">
+      <div class="eyebrow">${I('target',17)} P${p.no}　${t('优先试点')}<i></i>${E(r.route.path)}</div>
+      <h2>${E(p.name)}</h2><p aria-label="${t('核心判断')}">${E(r.summary)}</p>
+    </div>
+    <div class="indicators">
+      ${metric(t('一次性费用'),cash(p.total),p.costState,r.budget,p.total[1])}
+      ${metric(t('日历工期'),t('{0} 天',range(p.calendar)),p.timeState,r.limit,p.calendar[1])}
+    </div>
+  </section>`;
+}
+// All three intervals share a zero baseline and the same maximum.
+function estimateBand(p,scale){
+  const [lo,hi]=p.total.map(n=>100*n/scale);
+  return `<div class="band" aria-hidden="true"><i style="left:min(${lo}%,100% - 3px);width:${hi-lo}%"></i></div>`;
+}
+function recommendation(r){
+  const p=r.plans[0],risk=(r.budget!=null&&p.total[1]>r.budget)||(r.limit!=null&&p.calendar[1]>r.limit);
+  return `<div class="advice ${risk?'attention':''}"><h3>${I(risk?'info':'flag',18)} ${t('实施建议')}</h3><p>${E(r.action)}</p></div>`;
+}
 function cards(r){
-  return `<div class="planlist">${r.plans.map((p,i)=>`<article class="panel plan">
-    <div class="planhead"><span class="priority p${i}">P${p.no}　${[t('优先试点'),t('后续衔接'),t('按需扩展')][i]}</span>${I(['target','grid','chart'][i],22)}</div>
-    <h3>${E(p.name)}</h3><p class="because">${E(p.reason)}</p>
-    <p class="operation">${E(p.flow)}</p>
-    <div class="outcome"><span>${t('交付结果')}</span><p>${E(p.output)}</p></div>
-    <div class="checkline">${I('usercheck',19)}<div><b>${t('人工复核')}</b><p>${E(p.review)}</p></div></div>
-    <div class="planprice"><span><b>${cash(p.total)}</b><small>${t('一次性费用')}</small></span><span><b>${t("{0} 天",range(p.calendar))}</b><small>${t('日历工期')}</small></span></div>
-    ${button('detail:'+i,t('查看执行步骤与验收')+' '+I('right',16),'','btn full')}</article>`).join('')}</div>
-    <div class="panel tomorrow"><div class="sico">${I('calendar',22)}</div><div><h3>${t('明天先做什么')}</h3><p>${E(r.tomorrow)}</p></div></div>`;
+  const scale=Math.max(...r.plans.map(p=>p.total[1]));
+  return `<div class="proposals">
+    <section class="panel planlist">
+      <div class="section-head"><h2>${I('grid',19)} ${L('方案对比','Compare proposals','提案の比較')}</h2>
+        <span class="legend">${L('横条表示一次性费用区间','Bars show one-time fee ranges','バーは初期費用の範囲を表示')}</span>
+      </div>
+      ${r.plans.map((p,i)=>`<article class="plan">
+        <div class="overview">
+          <div class="planhead"><span class="priority p${i}">P${p.no}</span><div><h3>${E(p.name)}</h3>
+            <p class="because">${[t('优先试点'),t('后续衔接'),t('按需扩展')][i]} · ${E(p.reason)}</p>
+          </div></div>
+          <div class="planprice"><strong>${cash(p.total)}</strong>${estimateBand(p,scale)}</div>
+          <div class="duration">${I('calendar',16)} ${t('{0} 天',range(p.calendar))}</div>
+        </div>
+        <div class="execution">
+          <span>${I('file',15)} ${E(p.output)}</span>
+          ${button('detail:'+i,t('查看执行步骤与验收')+' '+I('right',15),'','link','aria-label="'+E(p.name+' · '+t('查看执行步骤与验收'))+'"')}
+        </div>
+      </article>`).join('')}
+    </section>
+    <aside class="panel decisions">
+      ${recommendation(r)}
+      <div class="tomorrow"><h3>${I('calendar',18)} ${t('明天先做什么')}</h3><p>${E(r.tomorrow)}</p></div>
+      <div class="reviewer"><h3>${I('usercheck',18)} P1 · ${t('人工复核')}</h3><p>${E(r.plans[0].review)}</p></div>
+      ${button('showcost:0',t('查看估价依据')+' '+I('arrow',17),'','btn full')}
+    </aside>
+  </div>`;
 }
 function localPriceTable(p,spec){
   const rows=p.modules.map(m=>[m.name,range(m.pd),yuan(spec.rate),cash(m.amount)]);
@@ -3443,7 +3634,7 @@ function localPriceTable(p,spec){
   return `<table class="costs"><thead>${row(['工作模块','投入 / 人日','日单价','费用区间'].map(k=>t(k)),'th')}</thead><tbody>${rows.map(c=>row(c,'td')).join('')}</tbody><tfoot>${row([t('一次性合计'),range(p.pd),'',cash(p.total)],'th')}</tfoot></table>`;
 }
 function costView(r,index=0){
-  const p=r.plans[index];
+  const p=r.plans[index],scale=Math.max(...r.plans.map(item=>item.total[1]));
   return `<div class="costlayout"><div class="panel estimatecard"><div class="section-head"><h2>${I('chart',20)} ${t('分项工作量与费用')}</h2>${button('custom',t('调整估价'),'settings','link')}</div>
     <div class="estimatebody"><div class="segmented">${r.plans.map((v,i)=>button('cost:'+i,'P'+v.no+' '+E(v.name),'','seg '+(i===index?'active':''),'aria-pressed="'+(i===index)+'"')).join('')}</div>
     <div class="scroller">${localPriceTable(p,r.spec)}</div>
@@ -3452,7 +3643,7 @@ function costView(r,index=0){
     <details class="basis-section" open><summary>${t('本项价格依据')}<span>${I('down',16)}</span></summary>${M.priceBasis(S.result,S.result.plans[index],lang,false)}</details></div></div>
     <aside class="panel ledger"><div class="section-head"><h2>${I('doc',19)} ${t('预算核对')}</h2></div><div class="ledbody">
     <span class="label">${t('一次性预算上限')}</span><h3>${r.budget==null?t('待确认'):yuan(r.budget)}</h3>
-    ${r.plans.map(v=>`<div class="ledgerrow"><b>P${v.no}　${E(v.name)}</b><strong>${cash(v.total)}</strong><span>${v.costState} · ${v.timeState}</span></div>`).join('')}
+    ${r.plans.map((v,i)=>`<button data-a="cost:${i}" class="ledgerrow" aria-pressed="${index===i}"><b>P${v.no}　${E(v.name)}</b><strong>${cash(v.total)}</strong>${estimateBand(v,scale)}<span>${E(v.costState)} · ${E(v.timeState)}</span></button>`).join('')}
     <div class="ledsum"><span>${t('三项一次性合计')}</span><b>${cash(r.all)}</b><p>${t('依次约 {0} 天 · 可选维护 {1} / 月',range(r.allDays),yuan(r.monthly))}</p><p>${r.delta}</p></div><div class="price-method">${M.priceMethod(S.result,lang,false)}</div></div></aside></div>`;
 }
 function sampleList(){
@@ -3479,12 +3670,13 @@ function downloadView(r){
 }
 function result(){
   const r=present(S.result);
-  main.innerHTML=`<div class="reporthead"><div><div class="breadcrumbs">${E(r.model)}　 /　V${r.version}　 /　${r.sample&&r.questions===0?L('样例测算','Sample estimate','見積例'):t('{0} 问',r.questions)+'　 /　'+t('用时')+' <span id="time"></span>'}　${r.sample?' · '+t('虚构样例'):''}</div><h1>${E(r.name)}<em> · </em>${t('AI 转型建议')}</h1></div>
+  main.innerHTML=`<div class="reporthead"><div><div class="breadcrumbs">${E(r.model)}　 /　V${r.version}　 /　${r.sample&&r.questions===0?L('样例测算','Sample estimate','見積例'):(lang==='en'&&r.questions===1?'1 question':t('{0} 问',r.questions))+'　 /　'+t('用时')+' <span id="time"></span>'}　${r.sample?' · '+t('虚构样例'):''}</div><h1>${E(r.name)}<em> · </em>${t('AI 转型建议')}</h1></div>
     <div class="resulttools">${button('go:2',t('调整条件'),'pen')}${button(status.pdf?'pdf':'html',status.pdf?t('下载 PDF'):t('下载网页报告'),'download','btn primary')}</div></div>
-    <div class="insight"><div><span class="eyebrow">${I('target',17)} ${t('核心判断')}　·　${E(r.route.path)}</span><p>${E(r.summary)}</p></div><div><span class="eyebrow">${I('calendar',17)} ${t('实施建议')}</span><p>${E(r.action)}</p></div></div>
+    ${assessment(r)}
     <div class="tabs" role="navigation" aria-label="${t('报告内容')}">${[t('三项方案'),t('工期与估价'),t('下载与样例')].map((v,i)=>button('tab:'+i,v,['grid','chart','folder'][i],'tab '+(S.tab===i?'active':''),S.tab===i?'aria-current="page"':'')).join('')}
     <span class="mode">${I('shield',15)} ${E(r.route.policy)}</span></div>
     <section id="tabbody">${[cards,costView,downloadView][S.tab](r,S.cost)}</section>
+    ${S.tab?recommendation(r):''}
     ${r.warnings.length?`<details class="warnings"><summary>${I('info',16)} ${t('待核事项与假设（{0}）',r.warnings.length)} ${I('down',16)}</summary>${r.warnings.map(w=>`<p>${E(w)}</p>`).join('')}</details>`:''}`;
 }
 function render(){top();[interview,review,result][S.stage-1]();timer();}
@@ -3565,10 +3757,10 @@ document.addEventListener('click',ev=>{
     case 'edit':edit(v);break;
     case 'go':go(i);break;
     case 'generate':generate();break;
-    case 'tab':S.tab=i;result();timer();break;
-    case 'cost':S.cost=i;$('#tabbody').innerHTML=costView(present(S.result),i);break;
+    case 'tab':S.tab=i;result();timer();$('[data-a="tab:'+i+'"]').focus({preventScroll:true});break;
+    case 'cost':S.cost=i;$('#tabbody').innerHTML=costView(present(S.result),i);$('.seg.active').focus({preventScroll:true});if(btn.classList.contains('ledgerrow'))$('.estimatecard').scrollIntoView({block:'start'});break;
     case 'detail':detail(i);break;
-    case 'showcost':close();S.tab=1;S.cost=i;result();timer();break;
+    case 'showcost':close();S.tab=1;S.cost=i;result();timer();$('.tabs').scrollIntoView({block:'nearest'});$('.seg.active').focus({preventScroll:true});break;
     case 'custom':custom();break;
     case 'resetcost':custom(true);break;
     case 'old':download(S.previous.payload,false,btn);break;
