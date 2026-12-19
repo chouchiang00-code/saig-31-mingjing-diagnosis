@@ -7,7 +7,7 @@ set "PORT=8131"
 if not exist "网页源文件\server.js" goto offline
 where.exe node.exe >nul 2>nul
 if errorlevel 1 goto offline
-node.exe -e "process.exit(Number(process.versions.node.split('.')[0]) >= 20 ? 0 : 1)" >nul 2>nul
+node.exe -e "require('node:sqlite')" >nul 2>nul
 if errorlevel 1 goto offline
 if /I "%~1"=="--check" goto check
 echo 正在启动明径。请保留本窗口，使用结束后按 Ctrl+C 退出。

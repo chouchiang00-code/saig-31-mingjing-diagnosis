@@ -9,6 +9,29 @@ const {pathToFileURL}=require('node:url');
 const {spawn}=require('node:child_process');
 for(const n of ['interview', 'catalog', 'diagnose', 'estimate', 'report', 'chinese', 'words', 'language-en', 'language-ja', 'present', 'questions', 'price-basis', 'localized-report', 'intake'])require('./web/'+n);
 const M=globalThis.MJ;
+// Store the published solution catalog only. Never store interviews or generated reports.
+function solutionCatalog(){
+  const {DatabaseSync}=require('node:sqlite');
+  const db=new DatabaseSync(path.join(__dirname,'solutions31.sqlite3'));
+  try{
+    db.exec(`PRAGMA busy_timeout=5000; BEGIN IMMEDIATE;
+      CREATE TABLE IF NOT EXISTS solutions(
+        id TEXT PRIMARY KEY, name TEXT NOT NULL, cue TEXT NOT NULL, flags TEXT NOT NULL,
+        details TEXT NOT NULL CHECK(json_valid(details))) STRICT;`);
+    const add=db.prepare('INSERT INTO solutions VALUES(?,?,?,?,?) ON CONFLICT(id) DO NOTHING');
+    for(const [id,{name,cue,...rest}] of Object.entries(M.catalog))
+      add.run(id,name,cue.source,cue.flags,JSON.stringify(rest));
+    const rows=db.prepare('SELECT * FROM solutions ORDER BY rowid').all();
+    db.exec('COMMIT');
+    M.catalog=Object.fromEntries(rows.map(r=>[r.id,{name:r.name,cue:new RegExp(r.cue,r.flags),...JSON.parse(r.details)}]));
+    // Send the same rules to the local web app and PDF engine in the same order.
+    const profiles=M.profile.map(([id,re,...data])=>[id,re.source,re.flags,...data]);
+    return 'globalThis.MJ.profile='+JSON.stringify(profiles)+'.map(([id,s,f,...v])=>[id,new RegExp(s,f),...v]);\n'+
+      'globalThis.MJ.catalog=Object.fromEntries('+JSON.stringify(rows)+
+      '.map(r=>[r.id,{name:r.name,cue:new RegExp(r.cue,r.flags),...JSON.parse(r.details)}]));';
+  }finally{db.close()}
+}
+const catalogScript=solutionCatalog();
 function browser(){
   const candidates=[process.env.MJ_BROWSER];
   if(process.platform==='win32'){
@@ -87,6 +110,7 @@ function createServer(){
       if(req.method==='GET'){
         if(pathname==='/api/status')return send(200,{pdf:Boolean(exe),model:Boolean(modelConfig())});
         const file=pathname==='/'?'index.html':pathname.slice(1);
+        if(file==='catalog.js')return send(200,catalogScript,'text/javascript; charset=utf-8');
         if(!files.includes(file))return send(404,{error:'未找到文件'});
         const type=({html:'text/html',css:'text/css',js:'text/javascript',svg:'image/svg+xml'})[file.split('.').pop()];
         return send(200,await fsp.readFile(path.join(__dirname,'web',file)),type+'; charset=utf-8');
@@ -108,9 +132,9 @@ function createServer(){
 if(require.main===module){
   const server=createServer();
   const requested=Number(process.env.PORT||8131);
-  const port=Number.isInteger(requested)&&requested>=0&&requested<65536?requested:8131;
-  server.once('error',err=>{
-    if(err.code==='EADDRINUSE'){console.log('Port occupied. Selecting a free loopback port.');server.listen(0,'127.0.0.1');}
+  let port=Number.isInteger(requested)&&requested>=0&&requested<65536?requested:8131;
+  server.on('error',err=>{
+    if(['EADDRINUSE','EACCES'].includes(err.code)&&port>0&&port<48900){port+=100;server.listen(port,'127.0.0.1');}
     else{console.error('无法启动本机服务。可直接打开 web/index.html。');process.exitCode=1;}
   });
   server.on('listening',()=>{

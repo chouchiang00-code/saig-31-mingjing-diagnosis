@@ -32,3 +32,16 @@ Thumbs.db
 *.csv
 *.tsv
 *.pdf
+
+# SQLite state, private inputs and local configuration
+*.db-*
+*.db3
+*.wal
+*.journal
+*.jsonl
+*.dpapi
+!.env.example
+.local/
+.runtime/
+.venv/
+*.pyc
